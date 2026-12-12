@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>David P. Hoffman — Scientist &amp; Engineer</title>
   <meta name="description" content="David P. Hoffman is a scientist/engineer who builds robust, high-performance optical systems and loves data and Python.">
-  <meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#172126" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#181916" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://david-hoffman.github.io/">
   <link rel="icon" href="/img/icon-32.png" sizes="32x32">
   <link rel="alternate" type="application/rss+xml" title="David P. Hoffman's writing" href="/post/index.xml">
@@ -17,6 +17,7 @@
   <meta property="og:image" content="https://david-hoffman.github.io/img/clem.png">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/figures.css">
+  <link rel="stylesheet" href="/assets/expanded-viewer.css">
   <script src="/assets/image-viewer.js" defer></script>
 </head>
 <body>
@@ -37,39 +38,88 @@
     <!-- Resume facts: approved base edition 2026-11-14-base-v07. -->
     <section class="hero section-wrap" id="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="small-cross" aria-hidden="true">✳</span> OPTICS · MICROSCOPY · CODE</p>
+        <p class="eyebrow">OPTICS <span>·</span> MICROSCOPY <span>·</span> CODE</p>
         <h1 id="hero-title">Curiosity,<br>made <em>useful.</em></h1>
-        <p class="hero-intro">My name is <strong>David P. Hoffman</strong>. I’m a <strong>scientist/engineer</strong> who builds <strong>robust, high-performance optical systems</strong> and loves <strong>data</strong> and <strong>Python</strong></p>
-        <p class="hero-detail">I’ve probed <a href="https://pubs.acs.org/doi/abs/10.1021/acs.accounts.5b00508">ultrafast chemical reactions</a>, imaged <a href="https://science.sciencemag.org/content/367/6475/eaaz5357">nanoscale protein ultrastructure relationships</a>, and implemented a <a href="https://www.eikontx.com">high throughput screening platform</a>. Now I’m applying <a href="https://www.10xgenomics.com/in-situ-technology">optics to omics</a>.</p>
-        <div class="hero-actions">
-          <a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-          <a class="text-link" href="/resume/">Read resume <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="/files/cv.pdf">Download <span class="file-label">PDF</span> <span aria-hidden="true">↓</span></a>
-        </div>
+        <p class="hero-intro">My name is <strong>David P. Hoffman</strong>. I’m a <strong>scientist/engineer</strong> who builds <strong>robust, high-performance optical systems</strong> and loves <strong>data</strong> and <strong>Python</strong>.</p>
       </div>
       <figure class="hero-figure" data-image-viewer>
         <div class="image-frame">
-          <span class="figure-label" aria-hidden="true">INSIDE A CELL</span>
-          <div class="image-viewport" data-image-viewport role="group" aria-label="Explore the cell image" aria-describedby="hero-viewer-help"><img src="/assets/images/cells.jpg" alt="Correlative microscopy image revealing the colorful internal structures of a cell" width="1600" height="674" fetchpriority="high"></div>
+          <svg class="dial" viewBox="-300 -300 600 600" aria-hidden="true" fill="none" stroke="currentColor">
+            <circle r="282" opacity=".28"/>
+            <circle r="258" opacity=".5"/>
+            <circle r="265" stroke-width="7" pathLength="180" stroke-dasharray=".1 .9" opacity=".6"/>
+            <circle r="269" stroke-width="14" pathLength="36" stroke-dasharray=".025 .975"/>
+            <g class="sight">
+              <path d="M0-299v46 M0 299v-46 M-299 0h46 M299 0h-46"/>
+              <circle class="zoom-arc" r="282" pathLength="360" transform="rotate(-90)" stroke-dasharray="360" stroke-dashoffset="360"/>
+              <path class="zoom-pointer" d="M-6-289H6L0-281Z" fill="currentColor"/>
+            </g>
+          </svg>
+          <span class="figure-index" aria-hidden="true">FIG. 01 / CLEM</span>
+          <div class="image-viewport" data-image-viewport role="group" aria-label="Explore the cell image" aria-describedby="hero-viewer-help">
+            <img src="/assets/images/cells.jpg" alt="Correlative microscopy image revealing the colorful internal structures of a cell" width="1600" height="674" fetchpriority="high">
+          </div>
           <span class="image-corner top-left" aria-hidden="true"></span>
           <span class="image-corner bottom-right" aria-hidden="true"></span>
-          <span class="figure-index" aria-hidden="true">FIG. 01 / CLEM</span>
+          <span class="figure-label" aria-hidden="true">INSIDE A CELL</span>
+          <div class="image-controls" data-image-controls hidden>
+            <button type="button" data-zoom-out aria-label="Zoom out" title="Zoom out (−)">−</button>
+            <output data-zoom-level aria-live="polite" aria-label="Image zoom">100%</output>
+            <button type="button" data-zoom-in aria-label="Zoom in" title="Zoom in (+)">+</button>
+            <button type="button" data-zoom-reset aria-label="Reset view" title="Reset view (0)">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.2 6M4 4v6h6"/></svg>
+            </button>
+            <button type="button" data-expand aria-label="Expand image" title="Expand image" aria-haspopup="dialog">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+            </button>
+          </div>
+          <p class="image-help" id="hero-viewer-help" data-image-help hidden>Drag to explore. Zoom with + and −, then pinch or drag on touch. Arrow keys pan; 0 resets.</p>
         </div>
+        <dialog class="expanded-viewer" aria-labelledby="expanded-title" closedby="any">
+          <header>
+            <span id="expanded-title">Freeze-frame of whole cells</span>
+            <button type="button" data-close>Close <span aria-hidden="true">×</span></button>
+          </header>
+        </dialog>
         <figcaption><span>Freeze-frame of whole cells</span><a href="/publication/clem/">The research ↗</a></figcaption>
-        <div class="image-controls" data-image-controls hidden>
-          <button type="button" data-zoom-out aria-label="Zoom out">−</button>
-          <output data-zoom-level aria-live="polite" aria-label="Image zoom">100%</output>
-          <button type="button" data-zoom-in aria-label="Zoom in">+</button>
-          <button type="button" data-zoom-reset>Reset</button>
-        </div>
-        <p class="image-help" id="hero-viewer-help" data-image-help hidden>Drag to explore. Zoom with + and −, then pinch or drag on touch. Arrow keys pan; 0 resets.</p>
       </figure>
+      <div class="hero-more">
+        <p class="hero-detail">I’ve probed <a href="https://pubs.acs.org/doi/abs/10.1021/acs.accounts.5b00508">ultrafast chemical reactions</a>, imaged <a href="https://science.sciencemag.org/content/367/6475/eaaz5357">nanoscale protein ultrastructure relationships</a>, and implemented a <a href="https://www.eikontx.com">high throughput screening platform</a>. Now I’m applying <a href="https://www.10xgenomics.com/in-situ-technology">optics to omics</a>.</p>
+        <div class="hero-actions">
+          <a class="button" href="#work">Explore my work
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 6v13H6"/></svg></a>
+          <a class="text-link" href="/resume/">Read resume
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13"/></svg></a>
+          <a class="text-link" href="/files/cv.pdf" download aria-label="Download PDF"><span>Download PDF</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+        </div>
+      </div>
     </section>
 
     <div class="discipline-strip section-wrap" aria-label="Areas of work">
-      <span>Optical engineering</span><span aria-hidden="true">+</span>
-      <span>Scientific instrumentation</span><span aria-hidden="true">+</span>
-      <span>Computational imaging</span>
+      <span>
+        <svg viewBox="0 0 56 48" aria-hidden="true">
+          <path d="M20 3Q4 24 20 45Q36 24 20 3Z"/>
+          <path class="rays" d="M1 13h21l32 16M1 24h53M1 35h21l32-16"/>
+          <circle cx="44" cy="24" r="2"/>
+        </svg>
+        Optical engineering
+      </span>
+      <span>
+        <svg viewBox="0 0 52 48" aria-hidden="true">
+          <path d="M9 44h35M14 44l4-5h16l4 5M18 39a15 15 0 0 1-1-26M25 13a11 11 0 0 1 4 19M13 32h25M17 35h17"/>
+          <path class="rays" d="m17 10 8-8 14 14-8 8zM20 7l14 14m-1 1 3 3 4-4-3-3M27 6l3-3 6 6-3 3"/>
+          <circle cx="21" cy="14" r="4" fill="var(--paper)"/>
+        </svg>
+        Scientific instrumentation
+      </span>
+      <span>
+        <svg viewBox="0 0 52 48" aria-hidden="true">
+          <path d="m4 23 22 11 22-11M4 30l22 11 22-11M4 16 26 5l22 11-22 11z"/>
+          <path class="rays" d="M10 13l22 11M15 10l22 11M21 8l22 11M42 13 20 24M37 10 15 21M31 8 9 19"/>
+        </svg>
+        Computational imaging
+      </span>
     </div>
 
     <section class="section-wrap section-space about-section" id="about" aria-labelledby="about-title">
@@ -150,8 +200,22 @@
     <section class="section-wrap section-space publications-section" id="publication" aria-labelledby="publications-title">
       <div class="section-heading"><div><p class="section-number">05 / PUBLICATIONS</p><h2 id="publications-title">Selected publications</h2></div><a class="text-link" href="/publication/">All publications ↗</a></div>
       <div class="paper-list">
-        <article><span class="paper-year">2020</span><div><h3><a href="/publication/clem/">Freeze-frame of whole cells</a></h3><p>Correlative three-dimensional super-resolution and block-face electron microscopy of whole vitreously frozen cells</p><p>Cells need to compartmentalize thousands of distinct proteins, but the nanoscale spatial relationship of many proteins to overall intracellular ultrastructure remains poorly understood. Correlated light and electron microscopy approaches can help. Hoffman et al. combined cryogenic super-resolution fluorescence microscopy and focused ion beam–milling scanning electron microscopy to visualize protein-ultrastructure relationships in three dimensions across whole cells. The fusion of the two imaging modalities enabled identification and three-dimensional segmentation of morphologically complex structures within the crowded intracellular environment. The researchers observed unexpected relationships within a variety of cell types, including a web-like protein adhesion network between juxtaposed cerebellar granule neurons.</p><a class="text-link" href="https://doi.org/10.1126/science.aaz5357"><em>Science</em> · Read the paper ↗</a></div></article>
-        <article><span class="paper-year">2016</span><div><h3><a href="/publication/accounts-chemical-research/">Good vibrations?</a></h3><p>What role do vibrational coherences, if any, play in condensed phase photoreactivity? While we have observed vibrational coherences in almost any system where we look hard enough, it hasn&rsquo;t been clear if these are a cause or consequence of reactivity. In this survey of our own work we argue that for fast reactions (&lt; 10 ps) coordinate, coherent nuclear motion is required.</p><a class="text-link" href="https://doi.org/10.1021/acs.accounts.5b00508"><em>Accounts of Chemical Research</em> · Read the paper ↗</a></div></article>
+        <article>
+            <a class="research-image" href="/publication/clem/">
+              <span class="figure-label" aria-hidden="true">ON THE COVER OF SCIENCE</span>
+              <img src="/publication/clem/featured_hu2ba32679faeb8378937f5cf212711e8d_3094560_250x0_resize_q100_lanczos.jpg" width="250" height="318" alt="Science cover showing a cell in three dimensions" loading="lazy">
+              <span class="image-corner top-left" aria-hidden="true"></span>
+              <span class="image-corner bottom-right" aria-hidden="true"></span>
+            </a>
+            <div><span class="paper-year">2020</span><h3><a href="/publication/clem/">Freeze-frame of whole cells</a></h3><p>Correlative three-dimensional super-resolution and block-face electron microscopy of whole vitreously frozen cells</p><p>Cells need to compartmentalize thousands of distinct proteins, but the nanoscale spatial relationship of many proteins to overall intracellular ultrastructure remains poorly understood. Correlated light and electron microscopy approaches can help. Hoffman et al. combined cryogenic super-resolution fluorescence microscopy and focused ion beam–milling scanning electron microscopy to visualize protein-ultrastructure relationships in three dimensions across whole cells. The fusion of the two imaging modalities enabled identification and three-dimensional segmentation of morphologically complex structures within the crowded intracellular environment. The researchers observed unexpected relationships within a variety of cell types, including a web-like protein adhesion network between juxtaposed cerebellar granule neurons.</p><a class="text-link" href="https://doi.org/10.1126/science.aaz5357"><em>Science</em> · Read the paper ↗</a></div></article>
+        <article>
+            <a class="research-image" href="/publication/accounts-chemical-research/">
+              <span class="figure-label" aria-hidden="true">COHERENT MOLECULAR MOTION</span>
+              <img src="/publication/accounts-chemical-research/featured_hue9d610da5ba018e1f10a17b2837d9a7d_197895_250x0_resize_q100_lanczos.jpg" width="250" height="200" alt="Coherent motion from reactant to product" loading="lazy">
+              <span class="image-corner top-left" aria-hidden="true"></span>
+              <span class="image-corner bottom-right" aria-hidden="true"></span>
+            </a>
+            <div><span class="paper-year">2016</span><h3><a href="/publication/accounts-chemical-research/">Good vibrations?</a></h3><p>What role do vibrational coherences, if any, play in condensed phase photoreactivity? While we have observed vibrational coherences in almost any system where we look hard enough, it hasn&rsquo;t been clear if these are a cause or consequence of reactivity. In this survey of our own work we argue that for fast reactions (&lt; 10 ps) coordinate, coherent nuclear motion is required.</p><a class="text-link" href="https://doi.org/10.1021/acs.accounts.5b00508"><em>Accounts of Chemical Research</em> · Read the paper ↗</a></div></article>
       </div>
     </section>
 

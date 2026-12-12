@@ -25,10 +25,12 @@ Ctrl+C. If port 8000 is occupied, use `python3 scripts/preview.py --port 8001`.
 | `site/assets/resume.css` | Resume layout and print styles |
 | `site/files/cv.pdf` | Current downloadable resume; preserve this public URL |
 | `site/assets/site.css` | Shared visual styles |
+| `site/assets/fonts/` | Local Newsreader and DM Sans web fonts and licenses |
 | `site/assets/archive.css` | Article, publication, and index layouts |
 | `site/assets/figures.css` | Research image frames, portrait layout, and image controls |
 | `site/assets/interactive-figures.css` | Shared styling for interactive scientific plots and controls |
-| `site/assets/image-viewer.js` | Progressive hero image zoom and pan |
+| `site/assets/image-viewer.js` | Progressive hero image zoom, pan, and expanded view |
+| `site/assets/expanded-viewer.css` | Full micrograph dialog on the homepage |
 | `site/post/` | Scientific writing and its original figures |
 | `site/publication/` | Publications and abstracts |
 | `site/tags/`, `site/categories/`, `site/authors/`, `site/publication_types/` | Existing browsing routes |
@@ -96,7 +98,9 @@ edits must also reach the search index and relevant feeds.
 Colors follow `prefers-color-scheme` automatically. Print uses the light palette.
 The hero viewer supports mouse dragging, zoom buttons, and keyboard controls
 (+/− to zoom, arrows to pan, 0 to reset). On touch screens, default page scrolling
-is preserved at 100%; zoom in before dragging or pinching the image. Without
+is preserved at 100%. Zoom in before dragging or pinching the image. Expand
+shows the full micrograph at 100%. Close or press Escape to return to the
+circular view. Both views reset on resize. Without
 JavaScript, the image and research link remain available.
 
 ## Contact form

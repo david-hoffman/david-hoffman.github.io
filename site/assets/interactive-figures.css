@@ -1,5 +1,7 @@
 /* Interactive scientific figures share the site's paper, rules, and type. */
 .interactive-figure {
+  /* Match the primary legend keys and controls to the rust curves on the light mat. */
+  --accent: #b83d17;
   --plot-paper: #fffdf7;
   --plot-ink: #202b30;
   --plot-muted: #616660;
@@ -57,7 +59,7 @@
 .plot-legend { display: flex; flex-wrap: wrap; gap: 5px 20px; margin: 0 0 18px; padding: 0; list-style: none; font-size: .76rem; }
 .article-body .plot-legend li { display: flex; align-items: center; gap: 7px; margin: 0; }
 @media screen and (prefers-color-scheme: dark) {
-  .interactive-figure { --plot-ui-secondary: #94baae; }
+  .interactive-figure { --accent: #ff996e; --plot-ui-secondary: #94baae; }
 }
 @media (max-width: 620px) {
   .plot-controls { padding: 18px; }

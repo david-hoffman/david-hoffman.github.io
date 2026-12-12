@@ -10,6 +10,10 @@
     const zoomOut = viewer.querySelector('[data-zoom-out]');
     const resetButton = viewer.querySelector('[data-zoom-reset]');
     const level = viewer.querySelector('[data-zoom-level]');
+    const dial = viewer.querySelector('.dial');
+    const help = viewer.querySelector('[data-image-help]');
+    const expand = viewer.querySelector('[data-expand]');
+    const dialog = viewer.querySelector('.expanded-viewer');
     if (!image || !controls || !zoomIn || !zoomOut || !resetButton || !level) return;
 
     const minScale = 1;
@@ -38,6 +42,8 @@
       zoomOut.disabled = scale <= minScale;
       const text = `${Math.round(scale * 100)}%`;
       if (level.textContent !== text) level.textContent = text;
+      // Each half-step on the zoom controls advances the pointer 30 degrees.
+      if (dial) dial.style.setProperty('--angle', (scale - minScale) * 60);
     }
 
     function releasePointers() {
@@ -76,7 +82,6 @@
       viewport.tabIndex = 0;
       viewer.classList.add('image-viewer-ready');
       controls.hidden = false;
-      const help = viewer.querySelector('[data-image-help]');
       if (help) help.hidden = false;
       ready = true;
       reset();
@@ -100,8 +105,26 @@
     zoomOut.addEventListener('click', () => zoomTo(scale - .5));
     resetButton.addEventListener('click', reset);
 
-    viewport.addEventListener('keydown', (event) => {
+    // Share one image, gesture handler and set of controls between both views.
+    if (expand && help && dialog?.showModal) {
+      const frame = viewport.parentElement;
+      expand.addEventListener('click', () => {
+        dialog.append(viewport, controls, help);
+        dialog.showModal();
+        layout();
+      });
+      dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => {
+        frame.append(viewport, controls, help);
+        layout();
+        expand.focus({ preventScroll: true });
+      });
+    } else if (expand) expand.hidden = true;
+
+    viewer.addEventListener('keydown', (event) => {
+      if (!dialog?.open && event.target !== viewport) return;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (dialog?.open && event.key === 'Escape') return;
       if (event.key === '+' || event.key === '=') zoomTo(scale + .5);
       else if (event.key === '-' || event.key === '_') zoomTo(scale - .5);
       else if (event.key === '0' || event.key === 'Home' || event.key === 'Escape') reset();
@@ -115,7 +138,7 @@
         render();
       } else return;
       event.preventDefault();
-    });
+    }, { capture: true });
 
     viewport.addEventListener('pointerdown', (event) => {
       // At 100%, touch gestures remain ordinary page scrolling and page zoom.

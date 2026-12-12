@@ -1,0 +1,39 @@
+/* Keep the entire original field of view on screen at 100% zoom. */
+html:has(.expanded-viewer[open]) { overflow: hidden; }
+.expanded-viewer {
+  width: min(1600px, max(280px, (96dvh - 178px) * 1600 / 674));
+  max-width: 94vw;
+  max-height: 96dvh;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+}
+.expanded-viewer::backdrop { background: #101111; }
+.expanded-viewer header,
+.expanded-viewer [data-close] { display: flex; align-items: center; gap: 10px; }
+.expanded-viewer header { justify-content: space-between; font-size: 15px; margin-bottom: 8px; }
+.expanded-viewer [data-close] {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 14px;
+}
+.expanded-viewer [data-close] span { font: 24px/1 var(--sans); }
+.expanded-viewer [data-close]:hover { color: var(--contact-accent); }
+.expanded-viewer [data-close]:focus-visible { outline: 2px solid; outline-offset: -2px; }
+.expanded-viewer .image-viewport {
+  position: relative;
+  aspect-ratio: 1600 / 674;
+  background: #000;
+}
+.expanded-viewer .image-viewport:not(.is-zoomed) { cursor: default; }
+.expanded-viewer .image-controls { width: fit-content; margin: 16px auto 0; }
+.expanded-viewer [data-expand], .image-controls [data-expand][hidden] { display: none; }
+.expanded-viewer .image-help { color: #ccc; font-size: 13px; line-height: 1.45; text-align: center; margin: 12px 0 0; }
+@media (max-height: 450px) {
+  .expanded-viewer .image-controls { margin-top: 8px; }
+  .expanded-viewer .image-help { font-size: 12px; margin-top: 8px; }
+}

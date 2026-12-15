@@ -25,7 +25,7 @@ Ctrl+C. If port 8000 is occupied, use `python3 scripts/preview.py --port 8001`.
 | `site/assets/resume.css` | Resume layout and print styles |
 | `site/files/cv.pdf` | Current downloadable resume; preserve this public URL |
 | `site/assets/site.css` | Shared visual styles |
-| `site/assets/fonts/` | Local Newsreader and DM Sans web fonts and licenses |
+| `site/assets/fonts/` | Local web fonts and licenses |
 | `site/assets/archive.css` | Article, publication, and index layouts |
 | `site/assets/figures.css` | Research image frames, portrait layout, and image controls |
 | `site/assets/interactive-figures.css` | Shared styling for interactive scientific plots and controls |
@@ -62,11 +62,16 @@ the site-specific editing workflow. It is versioned here and linked from
 
 ## Visual conventions
 
+[Design review](DESIGN-REVIEW.md) records the sources, site critique, and review
+checklist behind the layout. Keep it outside the published directory. The typography
+uses local variable Latin subsets of Source Sans 3 and Source Serif 4 from
+Fontsource 5.3.2. Their Open Font License is in `site/assets/fonts/OFL.txt`.
+
 Editorial headings and titles use sentence case. Keep scientific acronyms and
 proper names intact, and retain formal paper titles in citation fields. Update
 listings, search titles, feeds, and metadata when an editorial title changes.
 
-Research images share the corner marks and small labels in `figures.css`. Each
+Article and project images share the corner marks and small labels in `figures.css`. Each
 label describes its image in a few words; do not repeat a generic label across
 unrelated images.
 Scientific plots retain their original pixels on a white background; existing
@@ -100,8 +105,10 @@ The hero viewer supports mouse dragging, zoom buttons, and keyboard controls
 (+/− to zoom, arrows to pan, 0 to reset). On touch screens, default page scrolling
 is preserved at 100%. Zoom in before dragging or pinching the image. Expand
 shows the full micrograph at 100%. Close or press Escape to return to the
-circular view. Both views reset on resize. Without
-JavaScript, the image and research link remain available.
+homepage view. Both views reset on resize. Without
+JavaScript, the image and research link remain available. The opening micrograph
+uses its linked caption as the label. Its edge fade lifts during dragging, keyboard
+focus and zoom. The viewer help also links to the full unmodified image.
 
 ## Contact form
 

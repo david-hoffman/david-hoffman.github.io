@@ -10,7 +10,6 @@
     const zoomOut = viewer.querySelector('[data-zoom-out]');
     const resetButton = viewer.querySelector('[data-zoom-reset]');
     const level = viewer.querySelector('[data-zoom-level]');
-    const dial = viewer.querySelector('.dial');
     const help = viewer.querySelector('[data-image-help]');
     const expand = viewer.querySelector('[data-expand]');
     const dialog = viewer.querySelector('.expanded-viewer');
@@ -42,8 +41,6 @@
       zoomOut.disabled = scale <= minScale;
       const text = `${Math.round(scale * 100)}%`;
       if (level.textContent !== text) level.textContent = text;
-      // Each half-step on the zoom controls advances the pointer 30 degrees.
-      if (dial) dial.style.setProperty('--angle', (scale - minScale) * 60);
     }
 
     function releasePointers() {
@@ -106,16 +103,18 @@
     resetButton.addEventListener('click', reset);
 
     // Share one image, gesture handler and set of controls between both views.
-    if (expand && help && dialog?.showModal) {
+    if (expand && dialog?.showModal) {
       const frame = viewport.parentElement;
+      const caption = controls.parentElement;
       expand.addEventListener('click', () => {
-        dialog.append(viewport, controls, help);
+        dialog.append(viewport, controls);
         dialog.showModal();
         layout();
       });
       dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
       dialog.addEventListener('close', () => {
-        frame.append(viewport, controls, help);
+        frame.append(viewport);
+        caption.append(controls);
         layout();
         expand.focus({ preventScroll: true });
       });

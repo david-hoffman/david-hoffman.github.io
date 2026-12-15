@@ -11,7 +11,7 @@
     comparison: { title: "Vectorial and geometrical focus", label: "TWO FOCUS MODELS", depth: "maxDepth", note: "The vectorial result locates the intensity maximum. The geometrical result uses the article’s axial-bandwidth ratio." },
     difference: { title: "Where the focus models differ", label: "THE MODELS’ DIFFERENCE", depth: "maxDepth", note: "Difference = vectorial − geometrical. Percent difference divides by the vectorial focal position; it is undefined at zero and is omitted there." }
   };
-  const colors = ["#ab492b", "#31685d", "#77628b", "#8d701d", "#356b87", "#8c595d", "#646b30", "#67543e"];
+  const colors = ["var(--plot-accent)", "var(--plot-secondary)", "var(--plot-tertiary)", "#876605", "#286799", "#994672", "#596d2f", "#735344"];
   const dashes = ["", "6 4", "2 4", "8 3 2 3", "10 3", "3 3", "9 3 3 3", "1 3"];
   const groups = new Map();
   const widgets = [];
@@ -26,6 +26,13 @@
     return `<div class="plot-control"><label for="${id}">${label}<output for="${id}"></output></label><input id="${id}" type="range" data-parameter="${key}" data-unit="${unit}" data-digits="${digits}" data-scale="${scale}" min="${min}" max="${max}" step="${step}"></div>`;
   }
 
+  function seriesKey(index, scatter = false) {
+    const mark = scatter
+      ? '<circle cx="5" cy="4" r="2.5"/><circle cx="15" cy="4" r="2.5"/>'
+      : `<path d="M1 4H21" stroke="currentColor" stroke-width="2.5" stroke-dasharray="${dashes[index % dashes.length]}"/>`;
+    return `<svg class="vectorial-key" width="22" height="8" aria-hidden="true" style="--curve:${colors[index % colors.length]}">${mark}</svg>`;
+  }
+
   function controlMarkup(widget) {
     const config = configurations[widget.kind];
     const depth = config.depth === "nominal"
@@ -37,7 +44,7 @@
       + slider(widget, "excitation", widget.group.params.emission ? "Excitation wavelength" : "Wavelength", 350, 900, 1, " nm", 0, 1000)
       + (widget.group.params.emission ? slider(widget, "emission", "Emission wavelength", 350, 900, 1, " nm", 0, 1000) : "");
     const legend = isComparison(widget)
-      ? `<ul class="plot-legend vectorial-static-legend"><li><span class="vectorial-key" style="--curve:${colors[0]}"></span>Vectorial${widget.kind === "difference" ? " − geometrical" : ""}</li>${widget.kind === "comparison" ? `<li><span class="vectorial-key is-dashed" style="--curve:${colors[1]}"></span>Geometrical</li>` : ""}</ul>`
+      ? `<ul class="plot-legend vectorial-static-legend"><li>${seriesKey(0, true)}Vectorial${widget.kind === "difference" ? " − geometrical" : ""}</li>${widget.kind === "comparison" ? `<li>${seriesKey(1)}Geometrical</li>` : ""}</ul>`
       : `<p class="plot-kicker">${widget.kind === "oil" ? "Inspect a profile" : "Inspect a nominal focal position"}</p><div class="vectorial-legend" role="group" aria-label="Choose a profile to inspect" data-legend></div>`;
     const linked = isComparison(widget)
       ? ` Settings and probe are shared with <a class="vectorial-shared-link" href="#vectorial-${widget.kind === "comparison" ? "difference" : "comparison"}">${widget.kind === "comparison" ? "the difference plot" : "the focus comparison"}</a>.`
@@ -197,7 +204,7 @@
 
   function legend(widget) {
     if (isComparison(widget)) return;
-    widget.host.querySelector("[data-legend]").innerHTML = widget.group.result.series.map((series, index) => `<button type="button" data-series="${index}" aria-pressed="${index === widget.selected}"><span class="vectorial-key${index % 2 ? " is-dashed" : ""}" style="--curve:${colors[index % colors.length]}"></span>${escape(series.label)}</button>`).join("");
+    widget.host.querySelector("[data-legend]").innerHTML = widget.group.result.series.map((series, index) => `<button type="button" data-series="${index}" aria-pressed="${index === widget.selected}">${seriesKey(index)}${escape(series.label)}</button>`).join("");
   }
 
   function axisTicks(min, max, count = 5) {

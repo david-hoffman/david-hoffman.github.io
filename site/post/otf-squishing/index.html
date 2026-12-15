@@ -31,26 +31,26 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="/">David P. Hoffman<span class="brand-note">SCIENTIST &amp; ENGINEER</span></a>
+    <a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="40" height="40">David P. Hoffman</a>
     <nav aria-label="Main navigation">
       <a href="/#work">Work</a>
       <a href="/#experience">Experience</a>
       <a href="/resume/">Resume</a>
       <a href="/post/">Writing</a>
       <a href="/publication/">Publications</a>
-      <a class="nav-contact" href="/#contact">Contact ↗</a>
+      <a class="nav-contact" href="/#contact">Contact</a>
+      <a class="nav-search" href="/search/" aria-label="Search"></a>
     </nav>
   </header>
   <main id="main" class="archive-main">
     <header class="article-heading">
       <a class="archive-back" href="/post/">← All writing</a>
-      <p class="eyebrow">Writing</p>
       <h1>Oh no, I squished my OTF!</h1>
       <p class="article-meta">David P. Hoffman · Updated Jul 15, 2020 · 11 min read</p>
 
     </header>
     <article class="article-body">
-<figure class="article-figure interactive-figure otf-hero"><span class="research-image"><span class="figure-label" aria-hidden="true">THE GEOMETRY OF OTF SQUISHING</span><a href="featured.png"><img src="featured.png" width="2073" height="760" alt="Original OTF construction in the kx–kz plane. At the same numerical aperture, the green air support and magenta ice support have equal lateral cutoffs, but the ice support has a smaller axial extent. Radius lines, aperture angles, and the complete axial-extent expressions explain the difference."></a><span class="image-corner top-left" aria-hidden="true"></span><span class="image-corner bottom-right" aria-hidden="true"></span><span class="figure-index" aria-hidden="true">OVERVIEW / OTF</span></span><figcaption>Geometrical proof of squishing</figcaption></figure>
+<figure class="article-figure interactive-figure otf-hero"><span class="research-image"><span class="figure-label" aria-hidden="true">THE GEOMETRY OF OTF SQUISHING</span><a href="featured.png"><img src="otf.svg" width="2073" height="760" alt="OTF construction in the kx–kz plane. At the same numerical aperture, the charcoal air support and teal ice support have equal lateral cutoffs, but the ice support has a smaller axial extent. Radius lines, aperture angles, and the complete axial-extent expressions explain the difference."></a><span class="image-corner top-left" aria-hidden="true"></span><span class="image-corner bottom-right" aria-hidden="true"></span><span class="figure-index" aria-hidden="true">OVERVIEW / OTF</span></span><figcaption>Geometrical proof of squishing</figcaption></figure>
 
 <h2 id="a-question-of-index">A question of index</h2>
 <p>Something I learned the hard way during my post-doc is the effect index mismatching can have on images taken with high NA air objectives (in my case a Nikon CFI L Plan EPI CRB 100X 0.85 NA lens). Many<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> previous<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> authors<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup> have commented on and analyzed degradation of image quality when the index for which an objective is designed does not match the one in which it is used. Even so, many users of optical microscopes remain unaware of this issue. The problems induced by index mismatch can be summarized as follows (where $n_{obj}$ is the design index and $n_{sample}$ is the mounting index):</p>
@@ -99,7 +99,7 @@ $$</p>
 <figure class="interactive-figure otf-figure" data-otf="support" id="otf-support-model">
   <div class="plot-fallback">
   <a data-fancybox="" href="featured.png" >
-<span class="research-image"><span class="figure-label" aria-hidden="true">THE SQUISHED OTF</span><img src="featured.png" ><span class="image-corner top-left" aria-hidden="true"></span><span class="image-corner bottom-right" aria-hidden="true"></span><span class="figure-index" aria-hidden="true">FIG. 2 / OTF</span></span>
+<span class="research-image"><span class="figure-label" aria-hidden="true">THE SQUISHED OTF</span><img src="otf.svg" width="2073" height="760" alt="The OTF in ice is narrower along the axial direction than the OTF in air."><span class="image-corner top-left" aria-hidden="true"></span><span class="image-corner bottom-right" aria-hidden="true"></span><span class="figure-index" aria-hidden="true">FIG. 2 / OTF</span></span>
 </a>
   </div>
   <div class="plot-interactive" hidden>
@@ -424,8 +424,8 @@ ax1<span style="color:#f92672">.</span>set_title(<span style="color:#e6db74">&#3
   <footer class="site-footer">
     <p>David P. Hoffman <span>Scientist &amp; engineer</span></p>
     <nav aria-label="Footer navigation">
-      <a href="https://github.com/david-hoffman">GitHub ↗</a>
-      <a href="https://scholar.google.com/citations?user=HGG__poAAAAJ&amp;hl=en">Google Scholar ↗</a>
+      <a href="https://github.com/david-hoffman">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=HGG__poAAAAJ&amp;hl=en">Google Scholar</a>
       <a href="/search/">Search</a>
       <a href="/index.xml">RSS</a>
     </nav>

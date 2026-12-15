@@ -22,7 +22,7 @@ html:has(.expanded-viewer[open]) { overflow: hidden; }
   font-size: 14px;
 }
 .expanded-viewer [data-close] span { font: 24px/1 var(--sans); }
-.expanded-viewer [data-close]:hover { color: var(--contact-accent); }
+.expanded-viewer [data-close]:hover { text-decoration: underline; }
 .expanded-viewer [data-close]:focus-visible { outline: 2px solid; outline-offset: -2px; }
 .expanded-viewer .image-viewport {
   position: relative;
@@ -32,8 +32,7 @@ html:has(.expanded-viewer[open]) { overflow: hidden; }
 .expanded-viewer .image-viewport:not(.is-zoomed) { cursor: default; }
 .expanded-viewer .image-controls { width: fit-content; margin: 16px auto 0; }
 .expanded-viewer [data-expand], .image-controls [data-expand][hidden] { display: none; }
-.expanded-viewer .image-help { color: #ccc; font-size: 13px; line-height: 1.45; text-align: center; margin: 12px 0 0; }
+.expanded-viewer .image-controls p { right: 0; }
 @media (max-height: 450px) {
   .expanded-viewer .image-controls { margin-top: 8px; }
-  .expanded-viewer .image-help { font-size: 12px; margin-top: 8px; }
 }

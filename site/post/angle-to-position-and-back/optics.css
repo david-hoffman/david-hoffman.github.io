@@ -4,7 +4,7 @@
 .optics-chart .optics-label { fill: var(--plot-ink); font-size: 12px; }
 .optics-axis { stroke: var(--plot-rule); stroke-width: 1; stroke-dasharray: 4 5; }
 .optics-plane { stroke: var(--plot-secondary); stroke-width: 1; opacity: .65; }
-.optics-lens { fill: #e6ece3; stroke: var(--plot-secondary); stroke-width: 1.3; }
+.optics-lens { fill: var(--light-surface); stroke: var(--plot-secondary); stroke-width: 1.3; }
 .optics-ray { stroke: var(--plot-accent); stroke-width: 2; fill: none; }
 .optics-marginal { stroke-dasharray: 5 5; stroke-width: 1.3; }
 .optics-beam { fill: var(--plot-accent); opacity: .09; }

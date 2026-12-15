@@ -21,9 +21,16 @@
 .vectorial-unit { margin-left: 4px; font: .72rem var(--mono); letter-spacing: 0; color: var(--muted); }
 .vectorial-controls .vectorial-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 5px 0 18px; }
 .vectorial-legend button { display: flex; align-items: center; gap: 7px; padding: 8px 10px; }
-.vectorial-key { display: inline-block; width: 17px; flex-shrink: 0; border-top: 3px solid var(--curve); }
-.vectorial-key.is-dashed { border-top-style: dashed; }
-.vectorial-legend button[aria-pressed="true"] .vectorial-key { border-color: currentColor; }
+.vectorial-key { flex-shrink: 0; color: var(--curve); fill: currentColor; }
+.vectorial-legend button[aria-pressed="true"] {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--ink);
+}
+@media screen and (prefers-color-scheme: dark) {
+  .vectorial-key { color: color-mix(in srgb, var(--curve) 55%, white); }
+}
 .vectorial-controls .vectorial-static-legend { margin: 0 0 14px; }
 .vectorial-controls .vectorial-status { min-height: 1.65em; }
 .vectorial-controls .vectorial-probe { margin-top: 16px; }

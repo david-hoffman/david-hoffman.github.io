@@ -59,7 +59,7 @@
       : `SNR = S / √(S + 2B) = ${signal} / √${variance}. Counts are means per period; L changes the spacing only.`;
     svg.querySelector("desc").textContent =
       `Square wave with signal ${signal}, background ${background}, and period ${period} arbitrary units. ` +
-      `The orange wave alternates between ${background} and ${signal + background}; the green signal alternates between 0 and ${signal}. ` +
+      `The total wave alternates between ${background} and ${signal + background}; the signal alternates between 0 and ${signal}. ` +
       `Signal-to-noise ratio: ${snr === null ? "undefined, no counts" : snr.toFixed(2)}.`;
   }
 

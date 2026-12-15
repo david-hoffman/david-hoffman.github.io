@@ -25,11 +25,6 @@
 .resume-expertise + .resume-expertise { margin-top: 25px; }
 .resume-expertise h3 { font-size: 16px; margin-bottom: 6px; }
 .resume-expertise p { margin-bottom: 0; }
-.resume-tools { margin: 0; line-height: 1.5; }
-.resume-tools > div { display: grid; grid-template-columns: 32% 1fr; gap: 20px; padding-block: 10px; }
-.resume-tools > div + div { border-top: 1px solid var(--rule); }
-.resume-tools dt { font-weight: 500; text-wrap: balance; }
-.resume-tools dd { margin: 0; color: var(--muted); }
 .resume-position + .resume-position { border-top: 1px solid var(--rule); margin-top: 30px; padding-top: 28px; }
 .resume-position ul { margin: 20px 0 0; padding-left: 20px; }
 .resume-position li { padding-left: 4px; margin-bottom: 10px; }
@@ -70,7 +65,6 @@
   .resume-contents { padding: 22px; margin-top: 28px; }
   .resume-section { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 32px; }
   .resume-section h2 { font-size: 30px; }
-  .resume-tools > div { grid-template-columns: 1fr; gap: 3px; }
   .resume-roles > div { flex-direction: column; gap: 2px; }
   .resume-roles dd { align-self: start; }
   .resume-dated-list > div { gap: 14px; }
@@ -94,8 +88,7 @@
   .resume-section-body { font: 10pt/1.5 var(--serif); }
   .resume-roles dd, .resume-date, .resume-advisor, .resume-dated-list dd { font-size: 9pt; }
   .resume-position + .resume-position { margin-top: 16pt; padding-top: 16pt; }
-  .resume-tools > div { grid-template-columns: 32% 1fr; padding-block: 4pt; gap: 12pt; }
-  .resume-citations li, .resume-dated-list > div, .resume-tools > div, .resume-expertise { break-inside: avoid; }
+  .resume-citations li, .resume-dated-list > div, .resume-expertise { break-inside: avoid; }
   .resume-citations li { margin-bottom: 10pt; }
   .resume-section p, .resume-section li { orphans: 3; widows: 3; }
   h2 { break-after: avoid; }

@@ -80,10 +80,10 @@ do not receive research frames.
 
 Interactive figures use native SVG or canvas and page-local JavaScript in the
 Nyquist sampling, angle-to-position, OTF squishing, transform-limit, and
-deconvolution articles. Their shared styling uses a warm light plotting mat,
-rust and green marks, and the site's typography; controls follow the system color
-scheme. Keep original figures or static plot fallbacks available without
-JavaScript and in print. The optical diagrams use separate geometric and
+deconvolution articles. Their shared styling uses a white plotting mat
+with the site's teal and charcoal. Extra curves use distinct colors and line styles.
+Controls follow the system color scheme. Keep original figures or static plot
+fallbacks available without JavaScript and in print. The optical diagrams use separate geometric and
 sine-condition models; the objective drawing is schematic and pupil offsets stay
 inside its aperture. The OTF article includes annotated geometric constructions and live vectorial
 diffraction calculations. Its original Python code stays in the article, and

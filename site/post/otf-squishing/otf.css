@@ -55,9 +55,6 @@
 .otf-key { display: inline-block; width: 22px; border-top: 2px solid var(--accent); }
 .otf-key-air { border-top-color: var(--plot-ui-secondary); border-top-style: dashed; }
 .otf-key-transmitted { border-top-color: var(--plot-ui-secondary); }
-.otf-hero .research-image { background: var(--plot-paper); border: 1px solid var(--rule); color: var(--plot-ink); }
-.otf-hero .figure-label, .otf-hero .figure-index { color: var(--plot-muted); background: none; }
-.otf-hero .image-corner { border-color: #abb3a7; }
 @media (max-width: 600px) {
   .otf-support-comparison { grid-template-columns: 1fr; gap: 10px; }
   .article-body .otf-support-equations > p { font-size: .88rem; }

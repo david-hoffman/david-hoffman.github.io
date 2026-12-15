@@ -36,7 +36,7 @@
 
 
 &lt;figcaption data-pre=&#34;Figure &#34; data-post=&#34;:&#34; class=&#34;numbered&#34;&gt;
-  &lt;h4&gt;A square wave of period (wavelength) $L$ shown as the thick orange line. The dashed orange line is the background component of intensity $B$ and the green solid line is the signal component of intensity $S$&lt;/h4&gt;
+  &lt;h4&gt;A square wave of period (wavelength) $L$ shown as the thick solid line. The dashed line is the background component of intensity $B$ and the thin solid line is the signal component of intensity $S$&lt;/h4&gt;
   
 &lt;/figcaption&gt;
 

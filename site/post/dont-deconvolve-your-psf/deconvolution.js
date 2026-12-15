@@ -13,7 +13,7 @@
   let debounce = 0;
   let timeout = 0;
   const keys = ['truth', 'observed', 'restored'];
-  const colors = ['#202b30', '#ab492b', '#31685d'];
+  const colors = ['var(--plot-ink)', 'var(--plot-accent)', 'var(--plot-tertiary)'];
 
   panel.innerHTML = `
     <div class="plot-controls deconvolution-controls">
@@ -137,7 +137,8 @@
     else debounce = window.setTimeout(calculate, 180);
   }
 
-  const ramp = [[19, 30, 34], [58, 62, 65], [145, 73, 48], [218, 137, 69], [255, 244, 201]];
+  // Dark to light, with increasing luminance across the whole intensity scale.
+  const ramp = [[25, 27, 28], [0, 103, 97], [15, 167, 149], [135, 213, 196], [255, 255, 255]];
   function color(value) {
     const t = Math.max(0, Math.min(1, value)) * (ramp.length - 1);
     const i = Math.min(ramp.length - 2, Math.floor(t));
@@ -186,19 +187,19 @@
       context.drawImage(scratch, 0, 0, 256, 256);
       if (frequency) {
         context.beginPath();
-        context.strokeStyle = '#202b30';
+        context.strokeStyle = '#191b1c';
         context.lineWidth = 3.5;
         context.setLineDash([5, 4]);
         context.arc(128, 128, 256 * result.cutoffPerUm / frequencyExtent, 0, 2 * Math.PI);
         context.stroke();
-        context.strokeStyle = '#fffdf7';
+        context.strokeStyle = '#fff';
         context.lineWidth = 1.5;
         context.stroke();
         context.setLineDash([]);
       } else if (!point) {
         const profileY = 256 * (0.5 + result.profileYUm / fieldUm);
         context.beginPath();
-        context.strokeStyle = '#fffdf7';
+        context.strokeStyle = '#fff';
         context.lineWidth = 1;
         context.globalAlpha = 0.55;
         context.setLineDash([3, 4]);
@@ -267,7 +268,7 @@
     node('text', { x: left + width / 2, y: 205, 'text-anchor': 'middle' }, frequency ? 'Spatial frequency (µm⁻¹)' : 'Position (µm)');
     node('text', { x: left, y: 11 }, frequency ? 'Normalized Fourier magnitude' : point ? 'Peak-normalized intensity' : 'Intensity (shared scale)');
     profile.replaceChildren(...nodes);
-    profile.setAttribute('aria-label', `${frequency ? 'Fourier magnitude along the horizontal center line' : `Intensity along the horizontal line at ${result.profileYUm.toFixed(2)} micrometers`}. Black: true specimen. Rust: observed. Green: reconstructed.${frequency ? ` Optical cutoff: ${result.cutoffPerUm.toFixed(2)} inverse micrometers.` : ''}`);
+    profile.setAttribute('aria-label', `${frequency ? 'Fourier magnitude along the horizontal center line' : `Intensity along the horizontal line at ${result.profileYUm.toFixed(2)} micrometers`}. Charcoal shows the true specimen, teal the observation, and violet the reconstruction.${frequency ? ` Optical cutoff: ${result.cutoffPerUm.toFixed(2)} inverse micrometers.` : ''}`);
   }
 
   for (const input of controls) input.addEventListener('input', () => {

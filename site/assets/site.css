@@ -13,12 +13,19 @@
 }
 :root {
   color-scheme: light;
-  --paper: #fff;
-  --ink: #191b1c;
-  --muted: #535a5c;
-  --accent: #006761;
-  --rule: #d8dddc;
-  --surface: #f3f6f5;
+  /* Charts keep the light palette even when the rest of the page switches. */
+  --light-paper: #fff;
+  --light-ink: #191b1c;
+  --light-muted: #535a5c;
+  --light-accent: #006761;
+  --light-rule: #d8dddc;
+  --light-surface: #f3f6f5;
+  --paper: var(--light-paper);
+  --ink: var(--light-ink);
+  --muted: var(--light-muted);
+  --accent: var(--light-accent);
+  --rule: var(--light-rule);
+  --surface: var(--light-surface);
   --code-background: var(--surface);
   --field-background: var(--paper);
   --field-border: #7c8381;

@@ -35,7 +35,6 @@
 .vectorial-controls .vectorial-status { min-height: 1.65em; }
 .vectorial-controls .vectorial-probe { margin-top: 16px; }
 .vectorial-figure [aria-busy="true"] .vectorial-chart { opacity: .55; }
-.vectorial-figure input:focus-visible, .vectorial-figure summary:focus-visible, .vectorial-figure button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .vectorial-shared-link { color: inherit; text-underline-offset: 3px; }
 @media (max-width: 600px) {
   .vectorial-controls .vectorial-parameters { grid-template-columns: 1fr; gap: 3px; }

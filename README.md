@@ -80,8 +80,9 @@ do not receive research frames.
 
 Interactive figures use native SVG or canvas and page-local JavaScript in the
 Nyquist sampling, angle-to-position, OTF squishing, transform-limit, and
-deconvolution articles. Their shared styling uses a white plotting mat
-with the site's teal and charcoal. Extra curves use distinct colors and line styles.
+deconvolution articles. Plots keep teal and charcoal on a white mat so that
+the curves match their legends and descriptions across themes. Extra curves
+use distinct colors and line styles.
 Controls follow the system color scheme. Keep original figures or static plot
 fallbacks available without JavaScript and in print. The optical diagrams use separate geometric and
 sine-condition models; the objective drawing is schematic and pupil offsets stay
@@ -100,7 +101,10 @@ article punchlines. Keep editorial headings and resume details free of emoji,
 avoid stacking redundant reactions, and preserve quotations verbatim. Article
 edits must also reach the search index and relevant feeds.
 
-Colors follow `prefers-color-scheme` automatically. Print uses the light palette.
+The Rich palette in `site/assets/site.css` draws its amber, mauve, plum and green
+from the homepage micrograph. Colors follow `prefers-color-scheme` automatically.
+Print uses the light palette. The header and browser tab share `site/favicon.svg`.
+Keep the PNG icons and `favicon.ico` in sync with that SVG.
 The hero viewer supports mouse dragging, zoom buttons, and keyboard controls
 (+/− to zoom, arrows to pan, 0 to reset). On touch screens, default page scrolling
 is preserved at 100%. Zoom in before dragging or pinching the image. Expand

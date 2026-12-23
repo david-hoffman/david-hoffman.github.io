@@ -52,7 +52,7 @@
 .otf-controls .plot-actions { margin-top: 16px; }
 .otf-controls .plot-value { display: block; font-size: 2rem; }
 .otf-unit { margin-left: 5px; color: var(--muted); font: .8rem var(--mono); letter-spacing: 0; }
-.otf-key { display: inline-block; width: 22px; border-top: 2px solid var(--accent); }
+.otf-key { display: inline-block; width: 22px; border-top: 2px solid var(--plot-ui-accent); }
 .otf-key-air { border-top-color: var(--plot-ui-secondary); border-top-style: dashed; }
 .otf-key-transmitted { border-top-color: var(--plot-ui-secondary); }
 @media (max-width: 600px) {

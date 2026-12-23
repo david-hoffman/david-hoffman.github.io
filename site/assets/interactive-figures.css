@@ -1,13 +1,18 @@
-/* Plots stay on white. Controls and legend keys follow the page theme. */
+/* Keep the published trace colors on white. Legend keys sit on the page background. */
 .article-body {
-  --plot-paper: var(--light-paper);
-  --plot-ink: var(--light-ink);
-  --plot-muted: var(--light-muted);
-  --plot-rule: var(--light-rule);
-  --plot-accent: var(--light-accent);
-  --plot-secondary: var(--light-ink);
-  --plot-ui-secondary: var(--ink);
+  --plot-paper: #fff;
+  --plot-ink: #191b1c;
+  --plot-muted: #535a5c;
+  --plot-rule: #d8dddc;
+  --plot-surface: #f3f6f5;
+  --plot-accent: #006761;
+  --plot-secondary: var(--plot-ink);
   --plot-tertiary: #585296;
+  --plot-ui-accent: var(--plot-accent);
+  --plot-ui-secondary: var(--ink);
+}
+@media screen and (prefers-color-scheme: dark) {
+  .article-body { --plot-ui-accent: #87d5c4; }
 }
 .interactive-figure { margin-block: 28px; }
 .plot-interactive[hidden], .plot-fallback[hidden] { display: none; }
@@ -17,7 +22,9 @@
   background: var(--plot-paper);
   color: var(--plot-ink);
   color-scheme: light;
+  --focus: var(--dark-green);
 }
+.article-body .research-image > a { display: block; }
 .article-figure > .research-image, .article-figure > a .research-image, .plot-fallback .research-image { border: 1px solid var(--rule); }
 .article-body .research-image .figure-label,
 .article-body .research-image .figure-index {
@@ -55,7 +62,7 @@
   cursor: pointer;
 }
 .plot-interactive button:hover { background: var(--surface); }
-.plot-interactive button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.plot-interactive button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .plot-readout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; border-block: 1px solid var(--rule); padding: 16px 0; }
 .article-body .plot-kicker { margin: 0 0 5px; color: var(--muted); font: .65rem/1.6 var(--mono); letter-spacing: .09em; }
 .plot-value { font: 2.25rem/1.1 var(--serif); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }

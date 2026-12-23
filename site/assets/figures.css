@@ -1,7 +1,7 @@
 /* Research image frames; photographs and scientific pixels retain their colors. */
 .work-image, .research-image { position: relative; }
 .figure-label, .figure-index, .image-corner { pointer-events: none; }
-.figure-label, .figure-index { position: absolute; color: #fff; font: 9px/1.4 var(--mono); letter-spacing: .13em; z-index: 1; background: #071514b3; padding: 5px 9px; }
+.figure-label, .figure-index { position: absolute; color: var(--white); font: 9px/1.4 var(--mono); letter-spacing: .13em; z-index: 1; background: #0d0b0cb3; padding: 5px 9px; }
 .figure-label { top: 24px; left: 24px; }
 .figure-index { right: 24px; bottom: 24px; }
 .image-corner { position: absolute; width: 20px; height: 20px; border: 1px solid #fff9; }
@@ -27,7 +27,7 @@
   display: block;
   margin: 24px auto;
   padding: 44px 20px;
-  background: #102322;
+  background: var(--black);
   overflow: hidden;
 }
 .article-body .research-image img { margin: 0 auto; background: #fff; }
@@ -45,12 +45,12 @@
 .image-viewer-ready .image-viewport { cursor: grab; }
 .image-viewport.is-zoomed { touch-action: none; }
 .image-viewport.is-dragging { cursor: grabbing; }
-.image-viewport:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.image-viewport:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
 .image-frame .image-viewport:not(.is-zoomed, :focus-visible, .is-dragging) {
   mask-image: linear-gradient(to right, transparent, black 22%), linear-gradient(transparent, black 9%, black 88%, transparent);
   mask-composite: intersect;
 }
-.image-controls { display: flex; align-items: center; color: white; }
+.image-controls { display: flex; align-items: center; color: var(--white); }
 .image-controls[hidden] { display: none; }
 .image-controls button, .image-controls summary {
   display: grid;
@@ -64,12 +64,12 @@
   font-size: 1.35rem;
   border-radius: 4px;
 }
-.image-controls button:hover:not(:disabled), .image-controls summary:hover { background: #ffffff26; }
+.image-controls button:hover:not(:disabled), .image-controls summary:hover { background: #ffffff26; color: var(--green); }
 .image-controls button:disabled { opacity: .5; cursor: default; }
-.image-controls output { min-width: 40px; text-align: center; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.image-controls output { color: var(--green); min-width: 40px; text-align: center; font-size: .9rem; font-variant-numeric: tabular-nums; }
 .image-controls summary { list-style: none; font-size: 1.125rem; }
 .image-controls summary::-webkit-details-marker { display: none; }
-.image-controls p { position: absolute; bottom: 62px; right: min(20%, var(--gutter)); width: min(285px, 90%); margin: 0; padding: 12px 16px; background: #222; color: white; font-size: 1rem; }
+.image-controls p { position: absolute; bottom: 62px; right: min(20%, var(--gutter)); width: min(285px, 90%); margin: 0; padding: 12px 16px; background: #231f22; color: var(--white); font-size: 1rem; }
 .portrait, .author-photo { filter: grayscale(1); }
 @media (max-width: 840px) {
   .image-frame .image-viewport:not(.is-zoomed, :focus-visible, .is-dragging) { mask-image: linear-gradient(transparent, black 14%); }

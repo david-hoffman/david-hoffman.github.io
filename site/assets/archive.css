@@ -97,8 +97,8 @@
 .archive-search label { display: block; margin-bottom: 12px; font-size: 1rem; }
 .search-controls { display: flex; gap: 12px; }
 .search-controls input { min-width: 0; flex: 1; background: var(--field-background); border: 1px solid var(--field-border); padding: 16px; color: var(--ink); font: inherit; border-radius: 0; }
-.search-controls button { border: 1px solid var(--ink); background: var(--ink); color: var(--paper); padding: 12px 22px; font: inherit; cursor: pointer; }
-.search-controls button:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.search-controls button { border: 1px solid var(--accent); background: var(--accent); color: var(--paper); padding: 12px 22px; font: inherit; cursor: pointer; }
+.search-controls button:hover { background: var(--ink); border-color: var(--ink); }
 .search-status { min-height: 1.6em; overflow-wrap: anywhere; }
 
 @media (min-width: 800px) {

@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <title>David P. Hoffman</title>
-  <rect width="32" height="32" rx="8" fill="#151617"/>
-  <path fill="#87d5c4" d="M6 3h4a13 13 0 0 1 0 26H6Z"/>
-  <path fill="#151617" d="M4 8h9l13 8-13 8H4v-3h8l9-5-9-5H4Z"/>
-  <circle cx="25" cy="16" r="4.5" fill="#151617"/>
-  <circle cx="25" cy="16" r="3" fill="#fff"/>
+  <g fill="#181619">
+    <rect width="32" height="32" rx="8"/>
+    <path fill="#ff9a45" d="M6 3h4a13 13 0 0 1 0 26H6Z"/>
+    <path d="M4 8h9l13 8-13 8H4v-3h8l9-5-9-5H4Z"/>
+    <circle cx="25" cy="16" r="4.5"/>
+    <circle cx="25" cy="16" r="3" fill="#ff9a45"/>
+  </g>
 </svg>

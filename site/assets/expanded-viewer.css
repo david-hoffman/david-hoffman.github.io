@@ -7,9 +7,9 @@ html:has(.expanded-viewer[open]) { overflow: hidden; }
   border: 0;
   padding: 0;
   background: transparent;
-  color: #fff;
+  color: var(--white);
 }
-.expanded-viewer::backdrop { background: #101111; }
+.expanded-viewer::backdrop { background: var(--black); }
 .expanded-viewer header,
 .expanded-viewer [data-close] { display: flex; align-items: center; gap: 10px; }
 .expanded-viewer header { justify-content: space-between; font-size: 15px; margin-bottom: 8px; }
@@ -23,7 +23,7 @@ html:has(.expanded-viewer[open]) { overflow: hidden; }
 }
 .expanded-viewer [data-close] span { font: 24px/1 var(--sans); }
 .expanded-viewer [data-close]:hover { text-decoration: underline; }
-.expanded-viewer [data-close]:focus-visible { outline: 2px solid; outline-offset: -2px; }
+.expanded-viewer [data-close]:focus-visible { outline-offset: -2px; }
 .expanded-viewer .image-viewport {
   position: relative;
   aspect-ratio: 1600 / 674;
